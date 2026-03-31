@@ -20,6 +20,7 @@ class Config:
     GOOGLE_SHEET_NAME = os.getenv("GOOGLE_SHEET_NAME", "AIdan - Trading Report")
     GROQ_API_KEY = os.getenv("GROQ_API_KEY", "REDACTED")
     GROQ_MODEL = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile")
+    GOOGLE_SHEETS_WEBHOOK = os.getenv("GOOGLE_SHEETS_WEBHOOK", "REDACTED")
     
     @staticmethod
     def get_sources():
