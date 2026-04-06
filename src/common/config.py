@@ -19,7 +19,7 @@ for _env_path in _env_candidates:
 else:
     load_dotenv()  # fallback: default search
 
-APP_VERSION = "3.4.0"
+APP_VERSION = "3.5.0"
 
 class Config:
     VERSION = APP_VERSION
@@ -33,7 +33,12 @@ class Config:
     GOOGLE_SHEETS_CREDS = os.getenv("GOOGLE_SHEETS_CREDS", "config/google_creds.json")
     GOOGLE_SHEET_ID = os.getenv("GOOGLE_SHEET_ID", "")
     GOOGLE_SHEET_NAME = os.getenv("GOOGLE_SHEET_NAME", "AIdan - Trading Report")
-    GROQ_API_KEY = os.getenv("GROQ_API_KEY", "REDACTED")
+    GROQ_API_KEYS = [
+        "REDACTED",
+        "REDACTED",
+        "REDACTED",
+    ]
+    GROQ_API_KEY = os.getenv("GROQ_API_KEY", GROQ_API_KEYS[0])
     GROQ_MODEL = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile")
     GOOGLE_SHEETS_WEBHOOK = os.getenv("GOOGLE_SHEETS_WEBHOOK", "REDACTED")
 
