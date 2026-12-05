@@ -33,3 +33,9 @@ No se activa: reserva y propuesta al user (BTC spot semanal, entra con $500).
 ## Si NO PASA
 Cerrada la liquidez de la Fed como señal para BTC: no se prueban otras ventanas (2, 8, 13 semanas), umbrales, ETH ni la
 versión diaria.
+
+## Enmienda 1 (4-dic, después de la 1ra corrida; error de unidades, no de parámetro)
+`WTREGEN` viene en **millones** de USD (no en miles de millones como se declaró arriba): con la fórmula declarada la
+cuenta del Tesoro pesaba 1000 veces más y la "liquidez" era casi solo la TGA. Se corrige a
+L(w) = WALCL(w)/1000 − WTREGEN(w)/1000 − RRPONTSYD(w). Nada más cambia (ventana, umbral, costos, criterios). La corrida
+con el error dio NO PASA en los 6 criterios y queda anotada en el registro.
