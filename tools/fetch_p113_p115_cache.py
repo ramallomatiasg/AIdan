@@ -1,6 +1,6 @@
 """Baja el cache de P113 (FINRA short interest + Yahoo S&P 500 actual), P114 (SVXY, ^VIX, ^VIX3M) y P115 (CWB, SPY, IEF).
 Read-only respecto de AIdan: sin MT5, no toca la DB. Solo escribe en .cache_p113/ .cache_p114/ .cache_p115/.
-  python tools/fetch_p113_p115_cache.py p113|p114|p115
+  python tools/fetch_p113_p115_cache.py p113|p113rest|p114|p115
 """
 import json
 import os
@@ -53,6 +53,24 @@ if __name__ == '__main__':
             except Exception as e:  # noqa: BLE001
                 print(s, 'ERROR', e)
             time.sleep(0.3)
+    elif which == 'p113rest':  # completa en paralelo lo que falte (mismo contenido)
+        from concurrent.futures import ThreadPoolExecutor
+        tk = open(os.path.join(d.replace('p113rest', 'p113'), 'tickers.txt')).read().split()
+        d = d.replace('p113rest', 'p113')
+
+        def one(s):
+            for _ in range(3):
+                try:
+                    if not os.path.exists(os.path.join(d, f'si_{s}.json')):
+                        finra(s, d)
+                    if not os.path.exists(os.path.join(d, f"{s.replace('.', '-')}.json")):
+                        yahoo(s.replace('.', '-'), d)
+                    return
+                except Exception as e:  # noqa: BLE001
+                    print(s, 'ERROR', e, flush=True)
+                    time.sleep(3)
+        with ThreadPoolExecutor(6) as ex:
+            list(ex.map(one, tk))
     elif which == 'p114':
         for t in ('SVXY', '^VIX', '^VIX3M', 'SPY'):
             yahoo(t, d)
