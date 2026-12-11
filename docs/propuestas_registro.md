@@ -2060,3 +2060,11 @@ prohíbe). **Cerrado**: no se prueban otros ETFs de baja vol o calidad, otro apa
 **Corrida del 10-dic:** P116 NO PASA, P117 NO PASA, P118 NO PASA (por el CI). Nuevas en la cola: P122 (MBS de agencias,
 A), P123 (premio del mes de anuncio de resultados, A), P124 (rebote de enero de los perdedores por venta fiscal, B).
 Próximas: P119, P120, P121.
+
+### 11 Dic 2026 — P57b HLP en papel: ARMADO (`tools/shadow_hlp.py`, pedido del user)
+Criterio `docs/p57b_shadow_hlp_criterio.md` (`0c9fe93`). Depósito virtual de USD 1.000 valuado con la ventana `week` del
+vault (tramos de ~2,6 h, ve las caídas dentro del día que P57 no veía), tarea `aidan-shadow-hlp` diaria 06:15 AR, base
+`state/hlp_shadow.db`, 5 tests. **Dato del arranque:** los últimos 31 días dieron +5,2%/año (APR informado por HL 4,3%)
+contra una letra de 4,1% ⇒ el premio de la reserva (+9,5%) ya casi no está. Lectura ~11-mar-2027 (pide +2 puntos sobre
+la letra).
+
