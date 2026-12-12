@@ -2083,3 +2083,15 @@ Descubrimiento abr-2007 → dic-2016, **117 meses: alfa neto +0,05%/mes, CI95 [�
 pesimista +0,00% ⇒ pasa 1 y 4, falla el CI y la 2da mitad. Lo que había salió de 2007-2011 (después de la crisis, con la
 Fed comprando MBS); MBB − IEF sin cubrir = −0,1 pb/mes. Reserva NO mirada. **Cerrado**: no se prueban VMBS, GNMA, otras
 coberturas ni ventanas.
+
+### 11 Dic 2026 — P125 A1 en perpetuos BTC/ETH con órdenes límite (maker): NO PASA (`tools/backtest_p125_a1_cripto_maker.py`)
+Criterio `docs/p125_a1_cripto_maker_criterio.md` (`fe4edf6`). Velas M15 de los perpetuos de Binance (proxy de HL), funding
+real cada 8 h, maker 0,015% / taker 0,045%. Descubrimiento 2021-2023: **13.826 trades (12,6 por día), neto −0,096%/trade,
+CI95 por semanas [−0,115%, −0,077%]**, mitades −0,108% / −0,084%, BTC −0,081% / ETH −0,111%, pesimista −0,125% ⇒ falla
+1, 2, 3, 4 y 6; solo le gana al azar (control −0,34%, p95 −0,33%; ojo: el control entra en cualquier lado de la media y
+sale enseguida, es fácil de ganar). **El dato que lo cierra:** gana el 72% de las veces (mediana +0,19-0,23% bruto) pero
+la media es **negativa ANTES del costo** (−0,05% BTC, −0,08% ETH): la orden límite se llena justo cuando el precio sigue
+de largo (selección adversa) y los perdedores son grandes (peor −13,9%, sin stop). 97,5% salen por la media. Con USD 500 por
+moneda: −USD 2.200 por año, peor día −131. Reserva NO mirada. **Cerrado, como declaraba el criterio: la reversión intradía
+queda cerrada en todo instrumento** (EUR/USD, oro, índices y ahora cripto con maker). No se prueban otras bandas, stops,
+horizontes ni monedas.
