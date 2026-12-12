@@ -175,6 +175,9 @@ def report(conn):
 
 
 def main():
+    import sys
+    if getattr(sys.stdout, "reconfigure", None):  # consola cp1252 de Windows
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser()
     ap.add_argument('--report', action='store_true')
     ap.add_argument('--db', default=DB)
