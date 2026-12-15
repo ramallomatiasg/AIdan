@@ -1,5 +1,9 @@
 # AIdan 2 — cartera estable automática (diseño, 15-dic-2026)
 
+> **Reemplazado el 15-dic-2026** por el diseño del repo nuevo (`F:\AIdan2\docs\diseno.md`).
+> **Corrección:** la expectativa de "~5-7%/año, poco más que la letra" estaba mal. Los +4,9% (2025) y +2,1% (ene-oct 2026)
+> son el rendimiento total de la cartera de 6, no lo que queda sobre la letra: en 2026 rindió MENOS que la letra (~4%).
+
 **Decisión del user (15-dic-2026):** *"rearmemos AIdan desde 0 si hace falta meter un cambiazo, pero pongámonos de
 objetivo final conseguir ese proyecto que funcione"*. Lo que tiene que funcionar es lo que pidió antes: **algo estable,
 que dé positivo, nada kamikaze**, automatizable y con capital chico.
