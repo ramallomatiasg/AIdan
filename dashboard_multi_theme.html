@@ -1488,7 +1488,7 @@
     let wsReconnectTimer = null;
     let wsConnected = false;  // v3.30.0: estado para skip fallback polling
     let fallbackPollTimer = null;
-    const TD_WS_KEY = 'REDACTED';
+    const TD_WS_KEY = '__TD_WS_KEY__';  // lo reemplaza el server con TWELVE_DATA_API_KEY del .env
 
     function connectPriceWs() {
         if (priceWs && priceWs.readyState <= 1) return; // already open/connecting

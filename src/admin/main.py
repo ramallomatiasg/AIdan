@@ -198,7 +198,13 @@ async def root():
     logger.info(f"Existe: {os.path.exists(dashboard_path)}")
     if os.path.exists(dashboard_path):
         logger.info("✓ Sirviendo dashboard_multi_theme.html")
-        return FileResponse(dashboard_path, media_type="text/html", headers=NO_CACHE_HEADERS)
+        # La key de Twelve Data no vive en el HTML (repo publico): se inyecta desde el .env.
+        from fastapi.responses import HTMLResponse
+        from src.common.config import Config as _Cfg
+        with open(dashboard_path, encoding='utf-8') as _f:
+            _html = _f.read()
+        _key = ''.join(c for c in (_Cfg.TWELVE_DATA_API_KEY or '') if c.isalnum())
+        return HTMLResponse(_html.replace('__TD_WS_KEY__', _key), headers=NO_CACHE_HEADERS)
     dashboard_path = os.path.join(base_path, 'dashboard_retro.html')
     if os.path.exists(dashboard_path):
         logger.info("⚠ Sirviendo dashboard_retro.html (fallback)")
