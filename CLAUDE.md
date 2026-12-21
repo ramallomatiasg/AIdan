@@ -8,7 +8,7 @@ Este archivo es leído automáticamente por Claude Code y otras IAs. Contiene to
 
 Bot de trading automático EUR/USD scalping M5, integrado con MetaTrader 5 (cuenta ICMarkets Raw Spread Demo). Single executable Windows portable (~50MB) que corre como GUI Tkinter + dashboard web. Usa LLMs (Groq + Ollama local) para análisis de news, post-trade y estrategias.
 
-**Owner**: ver LICENSE
+**Owner**: ver `LICENSE`.
 **Repo**: github.com/ramallomatiasg/AIdan
 **Idioma**: Spanish con el user, inglés en código y commits.
 
@@ -41,7 +41,7 @@ Bot de trading automático EUR/USD scalping M5, integrado con MetaTrader 5 (cuen
 
 > **Acordado 9 Oct 2026 — PROPUESTAS OBLIGATORIAS.** El user: *"sos el encargado de hacer que esto funcione, o con cambios con algo implementado, combinación de soluciones o nuevas propuestas"* y *"tampoco confío tanto en tus pruebas"*. La rutina semanal tiene ahora **Parte 3**: ejecutar cada semana la primera propuesta de [`docs/propuestas_registro.md`](docs/propuestas_registro.md) (criterio → tool → resultado), si no pasa entra la siguiente, y sumar una nueva. **P0 = control positivo del arnés** (inyectar edge sintético y exigir PASA; hasta entonces los NO PASA de Fases 2-6 son "sin control"). **Primer dato de la línea (9-oct):** el costo de un trade es ~15% del rango M15 en EURUSD contra 1,5-2,3% en oro/USTEC/DE40 ⇒ P1 = misma lógica, otro instrumento.
 
-> **Acordado 15 Dic 2026 — AIDAN 2 (CAMBIO DE RUMBO).** El user: *"rearmemos AIdan desde 0 si hace falta meter un cambiazo, pero pongámonos de objetivo final conseguir ese proyecto que funcione"* = una **cartera estable automática** (positiva, nada kamikaze, capital chico) con lo que pasó las pruebas (HLP, préstamo Bitfinex, carry de funding). El bot de EUR/USD se congela. Diseño, partes, criterio papel→real y etapas en [`docs/aidan2_diseno.md`](docs/aidan2_diseno.md). **15-dic: repo nuevo en `F:\AIdan2`** (privado, `github.com/ramallomatiasg/AIdan2`). El diseño vigente es `F:\AIdan2\docs\diseno.md`: aprende cada mes y apalanca el HLP a 2x solo si paga. **21-dic (pedido del user: verlo en Programadas, no en tareas de Windows): la corrida diaria de AIdan 2 es la tarea programada de Claude `aidan2-diaria` (21:20; la tarea de Windows del mismo nombre se BORRÓ), que de lun-vie además prueba 3 propuestas de estrategias nuevas para la cartera (la cola sigue en `docs/propuestas_registro.md`; `aidan-investigacion-diaria` se fusionó ahí y se BORRÓ), y `aidan-auditoria-semanal` (sábados) se reusó como auditoría de AIdan 2. `aidan-shadow-hlp` y `aidan-hyp-loop` (Windows) siguen pausadas.** El grabador de puntas `aidan2-puntas` sigue siendo tarea de Windows porque graba todo el día. Única que sigue a propósito: `aidan-shadow-funding` (lecturas 25-ene y 2-feb). `aidan-home-race-diaria` terminó el 27-oct pero pide permiso de administrador para borrarla: la borra el user.
+> **Acordado 15 Dic 2026 — AIDAN 2 (CAMBIO DE RUMBO).** El user: *"rearmemos AIdan desde 0 si hace falta meter un cambiazo, pero pongámonos de objetivo final conseguir ese proyecto que funcione"* = una **cartera estable automática** (positiva, nada kamikaze, capital chico) con lo que pasó las pruebas (HLP, préstamo Bitfinex, carry de funding). El bot de EUR/USD se congela. Diseño, partes, criterio papel→real y etapas en [`docs/aidan2_diseno.md`](docs/aidan2_diseno.md). **15-dic: repo nuevo en `F:\AIdan2`** (privado). El diseño vigente es `F:\AIdan2\docs\diseno.md`: aprende cada mes y apalanca el HLP a 2x solo si paga. **21-dic (pedido del user: verlo en Programadas, no en tareas de Windows): la corrida diaria de AIdan 2 es la tarea programada de Claude `aidan2-diaria` (21:20; la tarea de Windows del mismo nombre se BORRÓ), que de lun-vie además prueba 3 propuestas de estrategias nuevas para la cartera (la cola sigue en `docs/propuestas_registro.md`; `aidan-investigacion-diaria` se fusionó ahí y se BORRÓ), y `aidan-auditoria-semanal` (sábados) se reusó como auditoría de AIdan 2. `aidan-shadow-hlp` y `aidan-hyp-loop` (Windows) siguen pausadas.** El grabador de puntas `aidan2-puntas` sigue siendo tarea de Windows porque graba todo el día. Única que sigue a propósito: `aidan-shadow-funding` (lecturas 25-ene y 2-feb). `aidan-home-race-diaria` terminó el 27-oct pero pide permiso de administrador para borrarla: la borra el user.
 
 **⏰ LÍNEA DE TIEMPO — EJECUTAR SIN QUE EL USER LO PIDA (acordado 12 Jun: "cuando llegue el momento lo hacés directamente").** Al abrir sesión en/después de cada fecha pendiente, arrancar el item solo. Mediciones/shadows: hacer y reportar. Activaciones en vivo: llevar números + recomendación en el mismo turno (el OK sigue siendo del user).
 **🏁 Carrera home vs RSS (v3.65.0, `NEWS_HOME_FAST`) EN CURSO desde el 5-oct:** tarea `aidan-home-race-diaria` (lun-vie 09-15 AR, pythonw sin ventana, `tools/home_race_daily.py`). Se borra sola al llegar a n≥20 y deja `%APPDATA%/AIdan/state/home_race_DONE.txt` ⇒ si existe, correr `measure_feed_race.py --home-report` y llevarle el veredicto al user. Día 1: n=2, home +5,7 min las dos. Ritmo: <1 nota `/news/`/hora ⇒ ~1 semana.
@@ -386,7 +386,7 @@ hueco de reglas (TP a 1,4p contra SL 9,8p). Sin filtro de noticias (no hay calen
 mirados. **Con esto cae la última prueba acordada ⇒ toca la propuesta de COPILOTO (26-sep), decisión del user.**
 **⚠️ 10-oct: el user RECHAZÓ el copiloto — AIdan tiene que ser AUTÓNOMO. No re-proponerlo; la salida es la cola de `docs/propuestas_registro.md`.**
 **29-sep — el user desconfía de la TRADUCCIÓN (con razón): ¿la máquina elige los mismos trades que T1?** Se armó
-una revisión visual para T1 (artifact `(artifact privado)`, privado: el user lo comparte):
+una revisión visual para T1 (artifact privado de claude.ai):
 (1) a ciegas, EURUSD 27-jul→7-ago (la máquina: **0 trades** ahí) y (2) 20 trades de la máquina de los últimos 12 meses
 (10 W / 10 L, sin mostrar el resultado) con 'La tomaba / No / Distinta'. T1 devuelve el texto por WhatsApp. Datos:
 `tools/fase6_audit_export.py`; **clave privada** (resultado de cada tarjeta) en `.cache_fase2/fase6_audit_key.json`.
@@ -618,7 +618,7 @@ git push origin main
 - `llama-3.3-70b-versatile` — news analysis, pre-planner
 - `llama-3.1-8b-instant` — dashboard chat (latencia <500ms)
 
-API keys hardcodeadas en `Config.GROQ_API_KEYS` con rotación. Override via `.env GROQ_API_KEY`.
+Keys SOLO por `.env` (`GROQ_API_KEY` o `GROQ_API_KEYS` separadas por coma); desde el 21-dic no hay ninguna en el código (el repo es público).
 
 ### Ollama (local, free, GPU 8GB+)
 
@@ -818,7 +818,7 @@ Plan completo en `~/.claude/plans/sorted-meandering-pizza.md`. Resumen:
 3. ❌ Agregar filtros con muestra <6 trades de evidencia.
 4. ❌ Tocar `mt5_config` (kill switch, risk_percent) sin permiso.
 5. ❌ Borrar trade_archive, learning_insights, o cualquier histórico. *(Excepción única, 8 Ago 2026, con pedido explícito del user: las 19 filas que NUNCA fueron trades — verificadas contra el historial de deals del broker, con backup + CSV de respaldo, vía `tools/clean_phantom_archive.py`. Borrar data que sí llegó al broker sigue prohibido; el script mismo se niega a hacerlo.)*
-6. ❌ Modificar `Config.GROQ_API_KEYS` salvo si user pide rotación explícita.
+6. ❌ Escribir keys, tokens o webhooks en el código o en docs: van solo en `.env` (fuera de git). El repo es PÚBLICO.
 7. ❌ Llamar a APIs reales con dinero. Demo only.
 8. ❌ Ejecutar simulaciones que escriban a la DB de producción.
 9. ❌ Cambiar el modelo de LLM por uno pago sin permiso.

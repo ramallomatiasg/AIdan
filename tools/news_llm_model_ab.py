@@ -150,7 +150,7 @@ def main():
     log.addHandler(logging.NullHandler())
     na = NewsAnalyzer.__new__(NewsAnalyzer)
     na.logger = log
-    key = Config.GROQ_API_KEYS[0]
+    key = (Config.GROQ_API_KEYS or [Config.GROQ_API_KEY])[0]
 
     out_path = a.out or os.path.join(os.path.dirname(a.truth), 'news_ab_new.csv')
     fout = open(out_path, 'w', newline='', encoding='utf-8')

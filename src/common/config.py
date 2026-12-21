@@ -29,16 +29,15 @@ class Config:
     ANALYZER_INTERVAL = int(os.getenv("ANALYZER_INTERVAL", "10"))     # 10 sec
     DATA_RETENTION_HOURS = int(os.getenv("DATA_RETENTION_HOURS", "72"))
     LOG_LEVEL = os.getenv("LOG_LEVEL", "INFO")
-    TWELVE_DATA_API_KEY = os.getenv("TWELVE_DATA_API_KEY", "REDACTED")
+    TWELVE_DATA_API_KEY = os.getenv("TWELVE_DATA_API_KEY", "")
     GOOGLE_SHEETS_CREDS = os.getenv("GOOGLE_SHEETS_CREDS", "config/google_creds.json")
     GOOGLE_SHEET_ID = os.getenv("GOOGLE_SHEET_ID", "")
     GOOGLE_SHEET_NAME = os.getenv("GOOGLE_SHEET_NAME", "AIdan - Trading Report")
-    GROQ_API_KEYS = [
-        "REDACTED",
-        "REDACTED",
-        "REDACTED",
-    ]
-    GROQ_API_KEY = os.getenv("GROQ_API_KEY", GROQ_API_KEYS[0])
+    # Secretos SOLO por entorno (.env, fuera de git). GROQ_API_KEYS = lista separada por comas
+    # para rotar; si no esta, se usa GROQ_API_KEY sola.
+    GROQ_API_KEY = os.getenv("GROQ_API_KEY", "")
+    GROQ_API_KEYS = [k.strip() for k in os.getenv("GROQ_API_KEYS", "").split(",") if k.strip()] \
+        or ([GROQ_API_KEY] if GROQ_API_KEY else [])
     # v3.56.0 - llama-3.3-70b-versatile y llama-3.1-8b-instant fueron DADOS DE
     # BAJA por Groq el 16-ago-2026. Verificado contra GET /openai/v1/models: ya no
     # estan. Desde el 17-ago el log muestra 404 model_not_found y todo cae a Ollama.
@@ -84,7 +83,7 @@ class Config:
     def get_llm_model(task_name):
         """Get model name for a task with graceful fallback to GEMMA_MODEL."""
         return Config.LLM_MODELS.get(task_name, Config.GEMMA_MODEL)
-    GOOGLE_SHEETS_WEBHOOK = os.getenv("GOOGLE_SHEETS_WEBHOOK", "REDACTED")
+    GOOGLE_SHEETS_WEBHOOK = os.getenv("GOOGLE_SHEETS_WEBHOOK", "")
 
     # MT5 Broker Integration
     MT5_ENABLED = os.getenv("MT5_ENABLED", "false").lower() == "true"
